@@ -1,0 +1,7 @@
+<resources>
+    <color name="primary_color">#A66200</color> <!-- marrón anaranjado -->
+    <color name="secondary_color">#FFD966</color> <!-- amarillo claro -->
+    <color name="background_light">#FFF9E6</color> <!-- fondo crema -->
+    <color name="text_primary">#5A3E1B</color> <!-- texto marrón -->
+    <color name="white">#FFFFFF</color>
+</resources>
