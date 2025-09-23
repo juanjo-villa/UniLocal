@@ -7,6 +7,8 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.unilocal.ui.screens.CreatePlaceScreen
+import com.example.unilocal.ui.screens.EditProfileScreen
 import com.example.unilocall.ui.theme.UniLocallTheme
 
 class MainActivity : ComponentActivity() {
@@ -28,7 +30,7 @@ fun AppNavigation() {
         // Pantalla Login
         composable("login") {
             LoginScreen(
-                onLoginClick = { /* Aquí pondrás la lógica de login */ },
+                onLoginClick = { navController.navigate("profile") }, // Va al perfil después de login
                 onRegisterClick = { navController.navigate("register") },
                 onForgotPasswordClick = { navController.navigate("forgot") }
             )
@@ -46,6 +48,33 @@ fun AppNavigation() {
         // Pantalla Recuperar Contraseña
         composable("forgot") {
             ForgotPasswordScreen { navController.popBackStack() }
+        }
+
+        // Pantalla Perfil
+        composable("profile") {
+            ProfileScreen(
+                onEditProfileClick = { navController.navigate("editProfile") },
+                onCreatePlaceClick = { navController.navigate("createPlace") },
+                onLogoutClick = {
+                    navController.popBackStack("login", inclusive = false)
+                }
+            )
+        }
+
+        // Pantalla Editar Perfil
+        composable("editProfile") {
+            EditProfileScreen(
+                onBack = { navController.popBackStack() },
+                onSave = { navController.popBackStack() } // Regresa al perfil tras guardar
+            )
+        }
+
+        // Pantalla Crear Lugar
+        composable("createPlace") {
+            CreatePlaceScreen(
+                onBack = { navController.popBackStack() },
+                onSave = { navController.popBackStack() } // Regresa al perfil tras guardar
+            )
         }
     }
 }
